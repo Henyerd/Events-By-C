@@ -1,3 +1,9 @@
+# Events by C
+
+Events by C is a web app built with Next.js (App Router), TypeScript and Tailwind CSS. Supabase provides email and password authentication and the Postgres database, and the app is deployed on Vercel.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
