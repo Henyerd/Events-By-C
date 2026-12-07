@@ -13,11 +13,11 @@ type Props = {
 const inputClass =
   "w-full border border-stone bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
 const labelClass =
-  "mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-muted";
+  "type-label mb-2 block text-muted";
 
 function FieldError({ messages }: { messages?: string[] }) {
   if (!messages?.length) return null;
-  return <p className="mt-1.5 text-sm text-red-700">{messages[0]}</p>;
+  return <p className="type-small mt-1.5 text-brick">{messages[0]}</p>;
 }
 
 export function ContactForm({ action }: Props) {
@@ -28,8 +28,8 @@ export function ContactForm({ action }: Props) {
   if (state.success) {
     return (
       <div className="border border-stone bg-sand px-8 py-12 text-center">
-        <h2 className="font-serif text-3xl">Thank you.</h2>
-        <p className="mt-4 text-muted">
+        <h2 className="type-h3">Thank you.</h2>
+        <p className="type-body mt-4 text-muted">
           We&apos;ve received your request and will be in touch within one
           business day to talk through your event.
         </p>
@@ -127,14 +127,14 @@ export function ContactForm({ action }: Props) {
       </div>
 
       {state.error && (
-        <p className="text-sm text-red-700 sm:col-span-2">{state.error}</p>
+        <p className="type-small text-brick sm:col-span-2">{state.error}</p>
       )}
 
       <div className="sm:col-span-2">
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center bg-accent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-paper transition-colors hover:bg-accent-dark disabled:opacity-50"
+          className="type-label inline-flex items-center justify-center bg-accent px-7 py-3.5 text-paper transition-colors hover:bg-accent-dark disabled:opacity-50"
         >
           {pending ? "Sending..." : "Request a consultation"}
         </button>

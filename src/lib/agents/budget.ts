@@ -25,6 +25,10 @@ import {
 //    actual 2026 and 2027 wedding package PDFs. For each venue,
 //    price_from / price_to is the PER-GUEST all-inclusive package price
 //    (food and some beverage included), e.g. $120 to $150 per guest.
+//    These are PARTNER venues: they give us current, verified pricing, and they
+//    pay Events by C a referral fee only if the client books with them. We use
+//    their pricing because it is real data, and that relationship is disclosed
+//    to clients (see vendor-research.ts and the Transparency band on the site).
 //    Because the packages bundle venue AND food, the realism test is done on
 //    the combined venue + catering amount, not on each line separately.
 //    - Only venues whose capacity fits the guest count are used. If none fit,

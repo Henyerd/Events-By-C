@@ -5,7 +5,7 @@ import { getReport } from "@/lib/reports";
 import { ReportView } from "@/components/dashboard/report-view";
 import { NoAccess } from "@/components/dashboard/no-access";
 
-export const metadata = { title: "Report | Events by C" };
+export const metadata = { title: "Client Report" };
 
 async function Report({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -21,11 +21,14 @@ export default function ReportPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
-      <Link href="/dashboard/reports" className="text-sm underline opacity-70">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-12 lg:py-16">
+      <Link
+        href="/dashboard/reports"
+        className="type-label text-muted transition-colors hover:text-accent"
+      >
         &larr; All reports
       </Link>
-      <Suspense fallback={<p className="mt-8 opacity-70">Loading report...</p>}>
+      <Suspense fallback={<p className="type-body mt-10 text-muted">Loading report...</p>}>
         <Report params={params} />
       </Suspense>
     </main>

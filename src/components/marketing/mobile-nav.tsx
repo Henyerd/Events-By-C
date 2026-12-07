@@ -15,7 +15,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="px-1 py-2 text-xs font-medium uppercase tracking-[0.18em]"
+        className="type-label px-1 py-2"
       >
         {open ? "Close" : "Menu"}
       </button>
@@ -31,7 +31,7 @@ export function MobileNav() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 font-serif text-2xl"
+                className="type-h3 py-3"
               >
                 {link.label}
               </Link>

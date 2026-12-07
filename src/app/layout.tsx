@@ -19,9 +19,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Every page sets only its own name; the template adds " | Events by C".
 export const metadata: Metadata = {
-  title: "Events by C",
-  description: "Events by C",
+  title: {
+    default: "Events by C | Event coordination in Calgary, Alberta",
+    template: "%s | Events by C",
+  },
+  description:
+    "Event coordination in Calgary, Alberta: weddings, corporate events and milestone celebrations, coordinated on your behalf.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

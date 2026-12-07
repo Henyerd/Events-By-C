@@ -28,6 +28,7 @@ Rules:
 - budget_commentary: explain the allocation and whether the budget is realistic.
 - vendor_commentary: if a shortlist exists, say which picks look strongest and why. If the venue search was skipped because the client already has a venue, say so. If the shortlist was skipped because of a budget gap, say that and point to the alternatives instead.
 - next_steps: 3 to 6 concrete actions for the coordinator, in order.
+- If any shortlisted vendor has source "partner", one of the next_steps must be to tell the client which options are partners and that partners pay Events by C a referral fee only if the client books with them, so the client can weigh that. Never describe Events by C as unpaid by vendors or as fully neutral.
 - follow_up_questions: questions to ask the client. Empty array if none.
 - Use only the information provided. Do not invent facts, vendors or prices.`;
 

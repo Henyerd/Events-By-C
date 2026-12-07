@@ -18,11 +18,36 @@ export function formatDate(iso: string) {
   });
 }
 
-const BADGES = {
-  failed: ["Failed", "bg-red-500/15 text-red-700 dark:text-red-300"],
-  budget_gap: ["Budget gap", "bg-amber-500/20 text-amber-800 dark:text-amber-300"],
-  venue_booked: ["Venue booked", "bg-sky-500/15 text-sky-800 dark:text-sky-300"],
-  full: ["Full workflow", "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"],
+// Pill used for outcomes, budget assessments and vendor sources.
+const TONES = {
+  good: "bg-moss-soft text-moss",
+  warn: "bg-ochre-soft text-ochre",
+  info: "bg-slate-soft text-slate",
+  bad: "bg-brick-soft text-brick",
+  neutral: "bg-sand text-muted",
+} as const;
+
+export function Pill({
+  tone,
+  children,
+}: {
+  tone: keyof typeof TONES;
+  children: React.ReactNode;
+}) {
+  return (
+    <span
+      className={`type-label inline-block whitespace-nowrap rounded-full px-3 py-1 text-[0.68rem] ${TONES[tone]}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+const OUTCOMES = {
+  failed: ["Failed", "bad"],
+  budget_gap: ["Budget gap", "warn"],
+  venue_booked: ["Venue booked", "info"],
+  full: ["Full workflow", "good"],
 } as const;
 
 export function PathBadge({
@@ -33,13 +58,9 @@ export function PathBadge({
   path: "full" | "venue_booked" | "budget_gap" | null;
 }) {
   const key = status === "failed" ? "failed" : path;
-  if (!key) return <span className="opacity-50">-</span>;
-  const [label, tone] = BADGES[key];
-  return (
-    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${tone}`}>
-      {label}
-    </span>
-  );
+  if (!key) return <span className="text-muted">-</span>;
+  const [label, tone] = OUTCOMES[key];
+  return <Pill tone={tone}>{label}</Pill>;
 }
 
 // Only http(s) links are rendered as links (the URLs come from Google).

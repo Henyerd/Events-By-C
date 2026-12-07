@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
-// Placeholder logo mark: a monogram in a thin circle plus the wordmark.
+// Logo lockup: a monogram in a thin circle plus the wordmark. It is a brand
+// mark rather than text, so it sits outside the type scale on purpose.
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link

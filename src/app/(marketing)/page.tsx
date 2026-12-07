@@ -1,18 +1,13 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/marketing/button-link";
+import { CtaBand } from "@/components/marketing/cta-band";
+import { Eyebrow } from "@/components/marketing/eyebrow";
+import { Transparency } from "@/components/marketing/transparency";
 import { ImagePlaceholder } from "@/components/marketing/image-placeholder";
 import { services } from "@/lib/site";
 
 // Rotating neutral tones for the service photo placeholders.
 const cardTones = ["bg-stone", "bg-sand", "bg-[#c9bba9]"];
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-xs font-medium uppercase tracking-[0.25em] text-accent">
-      {children}
-    </p>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -24,16 +19,17 @@ export default function HomePage() {
           className="absolute inset-0 items-start justify-end"
         />
         <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-32 lg:px-10 lg:pb-24">
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.3em] text-paper/70">
+          <p className="type-eyebrow mb-6 text-paper/70">
             Calgary, Alberta
           </p>
-          <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[1.05] md:text-7xl lg:text-8xl">
+          <h1 className="type-display max-w-4xl">
             Celebrations, <em className="font-normal italic">thoughtfully</em>{" "}
             composed.
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-paper/80">
-            Placeholder: a one-sentence promise about wedding, corporate and
-            milestone events planned with calm and care.
+          <p className="type-lead mt-8 max-w-xl text-paper/80">
+            Event coordination in Calgary. We find the right venues
+            and suppliers for you, manage them on your behalf, and make sure
+            what was promised actually shows up.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <ButtonLink href="/contact">Book a Consultation</ButtonLink>
@@ -48,8 +44,8 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
         <div className="max-w-2xl">
           <Eyebrow>What we do</Eyebrow>
-          <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-            Three ways we bring your event to life
+          <h2 className="type-h2 mt-4">
+            Three kinds of event we take care of
           </h2>
         </div>
 
@@ -64,14 +60,14 @@ export default function HomePage() {
                 label={service.title}
                 className={`aspect-[4/5] text-ink ${cardTones[i]} transition-opacity group-hover:opacity-90`}
               />
-              <p className="mt-6 font-serif text-lg italic text-muted">
+              <p className="type-numeral mt-6 text-muted">
                 {service.number}
               </p>
-              <h3 className="mt-1 font-serif text-3xl">{service.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">
+              <h3 className="type-h3 mt-1">{service.title}</h3>
+              <p className="type-body mt-3 text-muted">
                 {service.summary}
               </p>
-              <span className="mt-5 inline-block border-b border-accent pb-1 text-xs font-medium uppercase tracking-[0.18em] text-accent">
+              <span className="type-label mt-5 inline-block border-b border-accent pb-1 text-accent">
                 Learn more
               </span>
             </Link>
@@ -88,21 +84,21 @@ export default function HomePage() {
           />
           <div>
             <Eyebrow>About</Eyebrow>
-            <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-              Calm, considered coordination
-            </h2>
-            <p className="mt-6 leading-relaxed text-muted">
-              Placeholder: a short paragraph about who is behind Events by C,
-              what you believe about good events, and how you work with clients
-              from the first conversation to the final toast.
+            <h2 className="type-h2 mt-4">I got into this from the other side of the bar</h2>
+            <p className="type-body mt-6 text-muted">
+              I started out serving and bartending weddings and corporate
+              events, and I spent a lot of nights watching other people&rsquo;s
+              big days from behind a service station. I saw how often the
+              stress was avoidable.
             </p>
-            <p className="mt-4 leading-relaxed text-muted">
-              Placeholder: a second paragraph about your approach to planning
-              and the experience you bring to Calgary and the surrounding area.
+            <p className="type-body mt-4 text-muted">
+              Events by C is built on that. I don&rsquo;t own a venue and I
+              don&rsquo;t sell you food. I find the right people for your
+              event, and I make sure they deliver what they said they would.
             </p>
             <Link
               href="/about"
-              className="mt-8 inline-block border-b border-accent pb-1 text-xs font-medium uppercase tracking-[0.18em] text-accent"
+              className="type-label mt-8 inline-block border-b border-accent pb-1 text-accent"
             >
               Our story
             </Link>
@@ -110,35 +106,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
-        <p aria-hidden className="font-serif text-7xl leading-none text-accent">
-          &ldquo;
-        </p>
-        <blockquote className="font-serif text-3xl italic leading-snug md:text-4xl">
-          Placeholder testimonial: a warm, specific sentence or two from a past
-          client about how the day felt and how the planning was handled.
-        </blockquote>
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.25em] text-muted">
-          Client Name &middot; Wedding &middot; Calgary
-        </p>
-      </section>
+      {/* How we are paid */}
+      <Transparency />
 
       {/* Consultation CTA band */}
-      <section className="bg-accent text-paper">
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-20 text-center lg:py-24">
-          <h2 className="font-serif text-4xl leading-tight md:text-5xl">
-            Let&rsquo;s plan something worth remembering
-          </h2>
-          <p className="mt-4 max-w-xl text-paper/80">
-            Placeholder: tell us about your event and we&rsquo;ll set up a
-            complimentary consultation.
-          </p>
-          <ButtonLink href="/contact" variant="light" className="mt-8">
-            Book a Consultation
-          </ButtonLink>
-        </div>
-      </section>
+      <CtaBand
+        title="Let&rsquo;s plan something worth remembering"
+        body="Tell us about your event and we&rsquo;ll reply within one business day to set up a consultation."
+      />
     </>
   );
 }

@@ -25,6 +25,118 @@
   --color-accent-dark: #774836;
 }
 
+/* Muted status colours (badges, flags). Each has a soft background to match. */
+@theme {
+  --color-moss: #4d6a3f;
+  --color-moss-soft: #e6ecdf;
+  --color-ochre: #8a6215;
+  --color-ochre-soft: #f3e8cc;
+  --color-slate: #3f5f78;
+  --color-slate-soft: #e0e9ef;
+  --color-brick: #9a3b2c;
+  --color-brick-soft: #f4dfd9;
+}
+
+/*
+ * TYPE SCALE
+ * One set of named roles used across the marketing site and the dashboard.
+ * Use these instead of picking sizes by hand (text-4xl, md:text-5xl...).
+ *
+ *   type-display   Hero headline (home page only)
+ *   type-h1        Page title on marketing pages
+ *   type-h2        Section title; page title in the dashboard
+ *   type-h3        Card title; section title inside a report
+ *   type-h4        Item title (a vendor, a table's client name)
+ *   type-quote     Pull quotes and testimonials
+ *   type-figure    Key numbers shown on their own (budget stats)
+ *   type-lead      Intro paragraph under a title
+ *   type-body      Normal paragraph text
+ *   type-small     Secondary text, table cells, captions
+ *   type-label     Small uppercase labels (buttons, table headers)
+ *   type-eyebrow   Label above a section title, with wider spacing
+ *   type-numeral   Italic serif step numbers (01, 02...)
+ *
+ * Headings are Cormorant (serif), everything else Geist (sans). Cormorant's
+ * digits are old-style ($132 reads like $I32), so key numbers use type-figure
+ * (sans) instead of a serif heading. Sizes use
+ * clamp() so they scale smoothly with the screen: no breakpoint overrides.
+ */
+@utility type-display {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 1.8rem + 5vw, 6rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@utility type-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4.5rem);
+  line-height: 1.08;
+  font-weight: 500;
+}
+@utility type-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+@utility type-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+@utility type-h4 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+@utility type-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1.3;
+}
+@utility type-figure {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  line-height: 1.65;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+@utility type-label {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+@utility type-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+@utility type-numeral {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -35,5 +147,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.65;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
