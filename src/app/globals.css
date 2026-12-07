@@ -9,7 +9,20 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-cormorant), Georgia, serif;
   --font-mono: var(--font-geist-mono);
+}
+
+/* Marketing site palette: muted neutrals plus one clay accent. */
+@theme {
+  --color-paper: #faf8f4;
+  --color-ink: #2a2623;
+  --color-muted: #7a7067;
+  --color-sand: #eae4da;
+  --color-stone: #d5ccbf;
+  --color-umber: #3a332d;
+  --color-accent: #8f5a45;
+  --color-accent-dark: #774836;
 }
 
 @media (prefers-color-scheme: dark) {
