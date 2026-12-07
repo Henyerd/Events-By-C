@@ -2,11 +2,14 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { listReports } from "@/lib/reports";
 import { PathBadge, formatCad, formatDate } from "@/components/dashboard/report-bits";
+import { NoAccess } from "@/components/dashboard/no-access";
 
 export const metadata = { title: "Reports | Events by C" };
 
 async function ReportList() {
-  const reports = await listReports();
+  const result = await listReports();
+  if (result.access === "denied") return <NoAccess />;
+  const reports = result.data;
 
   if (reports.length === 0) {
     return (

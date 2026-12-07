@@ -3,14 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getReport } from "@/lib/reports";
 import { ReportView } from "@/components/dashboard/report-view";
+import { NoAccess } from "@/components/dashboard/no-access";
 
 export const metadata = { title: "Report | Events by C" };
 
 async function Report({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const report = await getReport(id);
-  if (!report) notFound();
-  return <ReportView report={report} />;
+  const result = await getReport(id);
+  if (result.access === "denied") return <NoAccess />;
+  if (!result.data) notFound();
+  return <ReportView report={result.data} />;
 }
 
 export default function ReportPage({
