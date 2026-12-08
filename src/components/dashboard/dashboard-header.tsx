@@ -49,9 +49,12 @@ export function DashboardHeader() {
               </span>
             </span>
           </Link>
-          <nav className="flex items-center gap-6 sm:gap-8">
+          <nav className="flex items-center gap-5 sm:gap-8">
             <Link href="/dashboard/reports" className={navClass}>
               Reports
+            </Link>
+            <Link href="/dashboard/vendors" className={navClass}>
+              Vendors
             </Link>
             <Link href="/" className={`${navClass} hidden sm:inline`}>
               View site

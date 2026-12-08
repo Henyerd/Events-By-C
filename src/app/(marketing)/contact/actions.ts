@@ -8,6 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { runWorkflow, WorkflowFailure } from "@/lib/orchestrator";
 import type { IntakeInput, StoredReport } from "@/lib/agents/types";
 import type { ContactFormState } from "@/types";
+import { VENDOR_CATEGORY_VALUES } from "@/lib/vendor-categories";
 
 const FIELDS = [
   "client_name",
@@ -24,8 +25,14 @@ const FIELDS = [
 // Server-side validation. The browser's `required` attributes are only a
 // convenience; this is what actually protects the database and the AI calls.
 const FormSchema = z.object({
-  client_name: z.string().min(1, "Please enter your name").max(120),
-  email: z.string().email("Please enter a valid email").max(200),
+  client_name: z
+    .string({ error: "Please enter your name" })
+    .min(1, "Please enter your name")
+    .max(120),
+  email: z
+    .string({ error: "Please enter your email" })
+    .email("Please enter a valid email")
+    .max(200),
   phone: z.string().max(40).optional(),
   event_type: z.enum(["wedding", "corporate", "milestone", "other"], {
     error: "Please choose an event type",
@@ -155,6 +162,117 @@ export async function submitIntake(
       console.error("[contact] saving report failed:", saveError.message);
     }
   });
+
+  return { success: true };
+}
+
+// ---------------------------------------------------------------------------
+// Vendor partner enquiries. A straight insert: no agent workflow, no report.
+// ---------------------------------------------------------------------------
+
+const VENDOR_FIELDS = [
+  "business_name",
+  "contact_name",
+  "email",
+  "phone",
+  "category",
+  "service_area",
+  "website_url",
+  "message",
+] as const;
+
+const VendorSchema = z.object({
+  business_name: z
+    .string({ error: "Please enter your business name" })
+    .min(1, "Please enter your business name")
+    .max(150),
+  contact_name: z
+    .string({ error: "Please enter a contact name" })
+    .min(1, "Please enter a contact name")
+    .max(120),
+  email: z
+    .string({ error: "Please enter your email" })
+    .email("Please enter a valid email")
+    .max(200),
+  phone: z
+    .string({ error: "Please enter a phone number we can reach you on" })
+    .min(7, "Please enter a phone number we can reach you on")
+    .max(40),
+  category: z.enum(VENDOR_CATEGORY_VALUES, {
+    error: "Please choose a category",
+  }),
+  service_area: z
+    .string({ error: "Please tell us where you work" })
+    .min(1, "Please tell us where you work")
+    .max(200),
+  website_url: z.string().max(300).optional(),
+  message: z
+    .string({ error: "Please tell us a little about what you offer" })
+    .min(10, "Please tell us a little about what you offer")
+    .max(3000, "Please keep this under 3000 characters"),
+});
+
+// "example.com" and "https://example.com" are both fine. Only http(s) is kept.
+function normalizeWebsite(value: string): string | null {
+  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`;
+  try {
+    const url = new URL(withScheme);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (!url.hostname.includes(".")) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+export async function submitVendorInquiry(
+  _prev: ContactFormState,
+  formData: FormData,
+): Promise<ContactFormState> {
+  // Same honeypot as the client form: real visitors never see this field.
+  if (text(formData, "website")) return { success: true };
+
+  const values: Record<string, string> = {};
+  for (const key of VENDOR_FIELDS) values[key] = text(formData, key) ?? "";
+
+  const parsed = VendorSchema.safeParse(
+    Object.fromEntries(VENDOR_FIELDS.map((key) => [key, text(formData, key)])),
+  );
+  const fieldErrors: Record<string, string[] | undefined> = parsed.success
+    ? {}
+    : z.flattenError(parsed.error).fieldErrors;
+
+  let website: string | null = null;
+  if (parsed.success && parsed.data.website_url) {
+    website = normalizeWebsite(parsed.data.website_url);
+    if (!website) fieldErrors.website_url = ["Please enter a valid web address"];
+  }
+  if (!parsed.success || Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors, values };
+  }
+  const vendor = parsed.data;
+
+  // Uses the visitor's own Supabase client, so the "submit vendor inquiry"
+  // row-level-security policy is what permits the insert. It allows inserting
+  // but not reading anything back, which is why no row is returned here.
+  const supabase = await createClient();
+  const { error } = await supabase.from("vendor_inquiries").insert({
+    business_name: vendor.business_name,
+    contact_name: vendor.contact_name,
+    email: vendor.email,
+    phone: vendor.phone,
+    category: vendor.category,
+    service_area: vendor.service_area,
+    website,
+    message: vendor.message,
+  });
+  if (error) {
+    console.error("[vendor enquiry] saving failed:", error.message);
+    return {
+      error: "Sorry, something went wrong sending your details. Please try again, or email us directly.",
+      values,
+    };
+  }
 
   return { success: true };
 }

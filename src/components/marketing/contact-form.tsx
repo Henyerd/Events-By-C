@@ -2,6 +2,13 @@
 
 import { useActionState } from "react";
 import type { ContactFormState } from "@/types";
+import {
+  FieldError,
+  Honeypot,
+  inputClass,
+  labelClass,
+  submitClass,
+} from "./form-parts";
 
 type Props = {
   action: (
@@ -9,16 +16,6 @@ type Props = {
     formData: FormData,
   ) => Promise<ContactFormState>;
 };
-
-const inputClass =
-  "w-full border border-stone bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
-const labelClass =
-  "type-label mb-2 block text-muted";
-
-function FieldError({ messages }: { messages?: string[] }) {
-  if (!messages?.length) return null;
-  return <p className="type-small mt-1.5 text-brick">{messages[0]}</p>;
-}
 
 export function ContactForm({ action }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
@@ -39,13 +36,7 @@ export function ContactForm({ action }: Props) {
 
   return (
     <form action={formAction} className="grid gap-6 sm:grid-cols-2">
-      {/* Honeypot: hidden from people, tempting to bots. */}
-      <div aria-hidden className="absolute -left-[9999px]">
-        <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+      <Honeypot />
 
       <div>
         <label className={labelClass} htmlFor="client_name">Your name</label>
@@ -134,7 +125,7 @@ export function ContactForm({ action }: Props) {
         <button
           type="submit"
           disabled={pending}
-          className="type-label inline-flex items-center justify-center bg-accent px-7 py-3.5 text-paper transition-colors hover:bg-accent-dark disabled:opacity-50"
+          className={submitClass}
         >
           {pending ? "Sending..." : "Request a consultation"}
         </button>
