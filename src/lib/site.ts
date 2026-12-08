@@ -44,6 +44,15 @@ export const services = [
     ],
     idealFor:
       "Couples planning anything from an intimate dinner to a full ballroom celebration.",
+    // Home page card photo, and the photo beside this service on /services.
+    image: {
+      src: "/images/wedding-just-married-cart.jpg",
+      alt: "A paper \u201cJust Married\u201d banner with a red heart hanging on the back of a golf cart",
+    },
+    sectionImage: {
+      src: "/images/services-wedding-table-setting.jpg",
+      alt: "A wedding table set with a cream pillar candle in a glass holder, eucalyptus greenery, sage napkins and woven placemats",
+    },
   },
   {
     slug: "corporate",
@@ -64,6 +73,14 @@ export const services = [
     ],
     idealFor:
       "Companies and organizations hosting galas, product launches, client appreciation events and team celebrations.",
+    image: {
+      src: "/images/corporate-banquet-hall.jpg",
+      alt: "A hotel banquet hall set with round tables in white linen and gold chairs beneath a crystal chandelier",
+    },
+    sectionImage: {
+      src: "/images/services-corporate-event-space.jpg",
+      alt: "A bright, modern event space with wooden tables, indoor trees and a concrete floor",
+    },
   },
   {
     slug: "milestones",
@@ -83,6 +100,14 @@ export const services = [
     ],
     idealFor:
       "Families and friends marking a once-in-a-lifetime occasion, large or small.",
+    image: {
+      src: "/images/milestone-champagne-toast.jpg",
+      alt: "Two hands clinking champagne glasses against a softly lit, blurred background",
+    },
+    sectionImage: {
+      src: "/images/services-milestone-birthday-candles.jpg",
+      alt: "A hand lighting tall black candles on a small iced cake",
+    },
   },
 ];
 
@@ -127,3 +152,15 @@ export const processSteps = [
     body: "We're on site to check that what was promised actually shows up, and to solve problems before anyone notices them.",
   },
 ];
+
+// Photos that aren't tied to a service. Alt text describes what is in the image.
+export const photos = {
+  hero: {
+    src: "/images/hero-ballroom-set.jpg",
+    alt: "A ballroom set for a wedding reception, with draped white fabric and string lights overhead and round tables dressed in white chair covers",
+  },
+  story: {
+    src: "/images/about-bartender-pouring.jpg",
+    alt: "A bartender in a white shirt and black apron pouring a drink behind a warmly lit bar",
+  },
+};

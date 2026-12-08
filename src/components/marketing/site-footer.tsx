@@ -49,6 +49,12 @@ export function SiteFooter() {
 
       <div className="border-t border-paper/10 px-6 py-6 text-center type-small text-paper/50">
         &copy; 2026 {siteConfig.name}. All rights reserved.
+        <span aria-hidden className="mx-2">
+          &middot;
+        </span>
+        <Link href="/login" className="underline-offset-4 hover:text-paper hover:underline">
+          Log in
+        </Link>
       </div>
     </footer>
   );

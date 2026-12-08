@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { Eyebrow } from "@/components/marketing/eyebrow";
-import { ImagePlaceholder } from "@/components/marketing/image-placeholder";
+import { Photo } from "@/components/marketing/photo";
 import { Transparency } from "@/components/marketing/transparency";
+import { photos } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -25,11 +26,12 @@ export default function AboutPage() {
       {/* Founder story */}
       <section className="mx-auto grid max-w-7xl items-start gap-12 px-6 py-16 md:grid-cols-5 md:gap-20 lg:px-10 lg:py-24">
         <div className="md:col-span-2">
-          <ImagePlaceholder
-            label="Founder portrait"
-            className="aspect-[4/5] bg-stone text-ink"
+          <Photo
+            src={photos.story.src}
+            alt={photos.story.alt}
+            sizes="(min-width: 768px) 40vw, 100vw"
+            className="aspect-[4/5]"
           />
-          <p className="type-numeral mt-4 text-muted">Founder, Events by C</p>
         </div>
 
         <div className="space-y-6 md:col-span-3">

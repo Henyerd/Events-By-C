@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/marketing/button-link";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { Eyebrow } from "@/components/marketing/eyebrow";
 import { Transparency } from "@/components/marketing/transparency";
-import { ImagePlaceholder } from "@/components/marketing/image-placeholder";
+import { Photo } from "@/components/marketing/photo";
 import { processSteps, services } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,9 +11,6 @@ export const metadata: Metadata = {
   description:
     "Wedding, corporate and milestone event coordination in Calgary, Alberta. We find your venue and suppliers, manage them for you, and hold them to what they promised.",
 };
-
-// Same rotating neutral tones the home page uses for service photos.
-const tones = ["bg-stone", "bg-[#c9bba9]", "bg-sand"];
 
 export default function ServicesPage() {
   return (
@@ -43,11 +40,11 @@ export default function ServicesPage() {
             className={i % 2 === 1 ? "bg-sand" : ""}
           >
             <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 py-20 md:grid-cols-2 md:gap-20 lg:px-10 lg:py-28">
-              <ImagePlaceholder
-                label={service.title}
-                className={`aspect-[4/5] text-ink ${tones[i % tones.length]} ${
-                  flip ? "md:order-last" : ""
-                }`}
+              <Photo
+                src={service.sectionImage.src}
+                alt={service.sectionImage.alt}
+                sizes="(min-width: 768px) 45vw, 100vw"
+                className={`aspect-[4/5] ${flip ? "md:order-last" : ""}`}
               />
               <div>
                 <p className="type-numeral text-muted">

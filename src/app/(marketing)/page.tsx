@@ -1,22 +1,34 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/marketing/button-link";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { Eyebrow } from "@/components/marketing/eyebrow";
 import { Transparency } from "@/components/marketing/transparency";
-import { ImagePlaceholder } from "@/components/marketing/image-placeholder";
-import { services } from "@/lib/site";
-
-// Rotating neutral tones for the service photo placeholders.
-const cardTones = ["bg-stone", "bg-sand", "bg-[#c9bba9]"];
+import { Photo } from "@/components/marketing/photo";
+import { photos, services } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero: full-width photo placeholder with the headline over it */}
+      {/* Hero: full-width photo with the headline over it */}
       <section className="relative flex min-h-[78svh] items-end bg-umber text-paper">
-        <ImagePlaceholder
-          label="Full-width hero image"
-          className="absolute inset-0 items-start justify-end"
+        <Image
+          src={photos.hero.src}
+          alt={photos.hero.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        {/* Keeps the white text readable without flattening the photo: a soft
+            shade from the bottom, and one from the left where the text sits. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-umber/80 via-umber/35 to-transparent"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-r from-umber/60 via-umber/20 to-transparent md:from-umber/55 md:via-transparent"
         />
         <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-32 lg:px-10 lg:pb-24">
           <p className="type-eyebrow mb-6 text-paper/70">
@@ -50,15 +62,17 @@ export default function HomePage() {
         </div>
 
         <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-          {services.map((service, i) => (
+          {services.map((service) => (
             <Link
               key={service.slug}
               href={`/services#${service.slug}`}
               className="group block"
             >
-              <ImagePlaceholder
-                label={service.title}
-                className={`aspect-[4/5] text-ink ${cardTones[i]} transition-opacity group-hover:opacity-90`}
+              <Photo
+                src={service.image.src}
+                alt={service.image.alt}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="aspect-[4/5] transition-opacity group-hover:opacity-90"
               />
               <p className="type-numeral mt-6 text-muted">
                 {service.number}
@@ -78,9 +92,11 @@ export default function HomePage() {
       {/* About */}
       <section className="bg-sand">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:gap-20 lg:px-10 lg:py-32">
-          <ImagePlaceholder
-            label="Founder portrait"
-            className="aspect-[4/5] bg-stone text-ink"
+          <Photo
+            src={photos.story.src}
+            alt={photos.story.alt}
+            sizes="(min-width: 768px) 45vw, 100vw"
+            className="aspect-[4/5]"
           />
           <div>
             <Eyebrow>About</Eyebrow>
