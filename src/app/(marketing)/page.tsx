@@ -108,9 +108,9 @@ export default function HomePage() {
               stress was avoidable.
             </p>
             <p className="type-body mt-4 text-muted">
-              Events by C is built on that. I don&rsquo;t own a venue and I
-              don&rsquo;t sell you food. I find the right people for your
-              event, and I make sure they deliver what they said they would.
+              Events by C is built on that. We don&rsquo;t own a venue and we
+              don&rsquo;t sell you food. We find the right people for your
+              event, and we make sure they deliver what they said they would.
             </p>
             <Link
               href="/about"

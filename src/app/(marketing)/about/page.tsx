@@ -8,7 +8,7 @@ import { photos } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "I started out serving and bartending weddings. Events by C is a Calgary event coordination company that finds your vendors, manages them for you, and holds them to what they promised.",
+    "The story behind Events by C: a Calgary event coordination company that finds your vendors, manages them for you, and holds them to what they promised.",
 };
 
 export default function AboutPage() {
@@ -50,10 +50,10 @@ export default function AboutPage() {
             everyone else can actually be present for it.
           </p>
           <p className="type-h3 border-l-2 border-accent pl-6">
-            Events by C is built on that. I don&rsquo;t own a venue and I
-            don&rsquo;t sell you food. I work for you. I find the right people
-            for your event, and I make sure they deliver what they said they
-            would.
+            Events by C is built on that. We don&rsquo;t own a venue and we
+            don&rsquo;t sell you food. We work for you. We find the right
+            people for your event, and we make sure they deliver what they
+            said they would.
           </p>
         </div>
       </section>
